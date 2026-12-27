@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Github } from "lucide-react";
+import { TiltCard } from "@/components/TiltCard";
 
 export const ProjectCard = ({ project, delay = 0 }) => {
   return (
+    <TiltCard className="rounded-2xl h-full" max={8}>
     <Link
       to={`/projects/${project.id}`}
-      className="group glass rounded-2xl overflow-hidden animate-fade-in block"
+      className="group glass rounded-2xl overflow-hidden animate-fade-in block h-full"
       style={{ animationDelay: `${delay}ms` }}
     >
       {/* Image */}
@@ -65,5 +67,6 @@ export const ProjectCard = ({ project, delay = 0 }) => {
         </div>
       </div>
     </Link>
+    </TiltCard>
   );
 };

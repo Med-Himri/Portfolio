@@ -205,6 +205,8 @@ import {
   Download,
 } from "lucide-react";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
+import { TiltCard } from "@/components/TiltCard";
+import { Hero3DBackground, SkillOrbit3D } from "@/components/three/Lazy3D";
 
 const skills = [
   "React",
@@ -254,25 +256,29 @@ const driftDots = Array.from({ length: 30 }, (_, i) => ({
   delay: seededRandom(i * 4.671) * 5,
 }));
 
+const DriftDots = () =>
+  driftDots.map((dot, i) => (
+    <div
+      key={i}
+      className="absolute w-1.5 h-1.5 rounded-full bg-primary opacity-50"
+      style={{
+        left: `${dot.left}%`,
+        top: `${dot.top}%`,
+        animation: `slow-drift ${dot.duration}s ease-in-out infinite`,
+        animationDelay: `${dot.delay}s`,
+      }}
+    />
+  ));
+
 export const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
       {/* Data grid texture — signature background element */}
       <div className="absolute inset-0 data-grid pointer-events-none" />
-      {/* Drifting accent dots */}
+      {/* 3D particle field and floating shapes; the drifting dots stay as the
+          fallback for browsers without WebGL */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {driftDots.map((dot, i) => (
-          <div
-            key={i}
-            className="absolute w-1.5 h-1.5 rounded-full bg-primary opacity-50"
-            style={{
-              left: `${dot.left}%`,
-              top: `${dot.top}%`,
-              animation: `slow-drift ${dot.duration}s ease-in-out infinite`,
-              animationDelay: `${dot.delay}s`,
-            }}
-          />
-        ))}
+        <Hero3DBackground fallback={<DriftDots />} />
       </div>
 
       {/* Content */}
@@ -316,15 +322,17 @@ export const Hero = () => {
             </div>
           </div>
           {/* Right Column - Profile Image */}
-          <div className="relatice animate-fade-in animation-delay-300">
-            {/* Profile Image */}
+          <div className="relative animate-fade-in animation-delay-300">
+            {/* Profile Image, with the 3D skill rings orbiting around it */}
             <div className="relative max-w-md mx-auto">
+              <SkillOrbit3D skills={skills} />
               <div
                 className="absolute inset-0 
               rounded-3xl bg-linear-to-br 
               from-primary/30 via-transparent 
               to-primary/10 blur-2xl animate-pulse"
               />
+              <TiltCard className="rounded-3xl" max={12}>
               <div className="relative glass rounded-3xl p-2 glow-border">
                 <img
                   src="/profile-photo.jfif"
@@ -349,6 +357,7 @@ export const Hero = () => {
                   </div>
                 </div>
               </div>
+              </TiltCard>
             </div>
           </div>
         </div>
