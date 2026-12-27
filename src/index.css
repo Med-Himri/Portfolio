@@ -183,6 +183,35 @@
       0 0 80px color-mix(in srgb, var(--color-primary) 25%, transparent);
   }
 
+  .tilt-card {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
+  }
+
+  .tilt-glare::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--go, 0);
+    transition: opacity 0.3s;
+    background: radial-gradient(
+      circle at var(--gx, 50%) var(--gy, 50%),
+      color-mix(in srgb, #ffffff 14%, transparent),
+      transparent 55%
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tilt-card {
+      transition: none;
+      transform: none !important;
+    }
+  }
+
   .data-grid {
     background-image: linear-gradient(
         color-mix(in srgb, var(--color-border) 60%, transparent) 1px,

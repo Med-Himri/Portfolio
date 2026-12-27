@@ -4,6 +4,24 @@ Personal portfolio built with React + Vite + Tailwind CSS v4, a "glass" dark
 UI with a teal glow accent. Sections: Hero, About, Projects, Experience, How
 I Work, Contact — plus a private `/dashboard` to manage your projects.
 
+## 3D effects
+
+Built with [Three.js](https://threejs.org) and
+[React Three Fiber](https://r3f.docs.pmnd.rs):
+
+- **Hero background** (`src/components/three/HeroBackground.jsx`): a field of
+  glowing particles and floating wireframe shapes that follow the mouse and
+  drift as you scroll.
+- **Skill rings** (`src/components/three/SkillOrbit.jsx`): your skills orbit
+  the profile photo in three rings, passing in front of and behind it. Shown
+  from tablet width up; phones keep the scrolling skills list.
+- **3D tilt** (`src/components/TiltCard.jsx`): the profile photo and project
+  cards tilt toward the mouse with a soft light.
+
+The 3D code loads in its own chunk after the page appears, pauses when it is
+off screen, stays still for visitors who turn on "reduce motion", and falls
+back to the old drifting dots when the browser has no WebGL.
+
 ## Run locally
 ```bash
 npm install
